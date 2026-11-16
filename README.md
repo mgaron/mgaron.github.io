@@ -4,6 +4,8 @@ A mobile-first application directory built with Vue 3, TypeScript, Vite, and Tai
 
 ## Development
 
+Use Node.js 24 LTS (also used by CI). Node type definitions track this runtime.
+
 ```sh
 npm ci
 npm run dev
@@ -36,6 +38,10 @@ npm test
 npm run build
 npm run preview
 ```
+
+With the preview server running, run `npm run test:browser` to check responsive layouts, images, sorting, and every application route in Google Chrome. Set `TEST_BASE_URL` to use another server.
+
+Dependencies use current compatible releases. TypeScript stays on 6.x because the Vue type checker does not support TypeScript 7 yet. Tailwind stays on 3.4 to preserve existing styles and browser support; Tailwind 4 requires a separate styling and browser compatibility migration.
 
 The build writes the directory and all microapplication files into `dist/`, preserving their absolute paths. Source application folders are never emptied by the build.
 

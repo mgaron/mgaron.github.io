@@ -12,7 +12,8 @@ try {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(base, { waitUntil: 'networkidle' })
     assert.equal(await page.locator('.app-card').count(), catalog.length)
-    assert.equal(await page.locator('#sort').inputValue(), 'random')
+    assert.equal(await page.locator('#sort').inputValue(), 'featured')
+    assert.deepEqual(await page.locator('.app-card').evaluateAll(els => els.map(el => el.getAttribute('href'))), catalog.map(app => app.path))
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow at ${width}`)
     assert.equal(await page.locator('.card-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), columns)
     await page.locator('.app-card').last().scrollIntoViewIfNeeded()
@@ -28,6 +29,8 @@ try {
       assert.deepEqual(paths, expected)
     }
     await page.selectOption('#sort', 'random')
+    assert.deepEqual((await page.locator('.app-card').evaluateAll(els => els.map(el => el.getAttribute('href')))).sort(), catalog.map(app => app.path).sort())
+    await page.selectOption('#sort', 'featured')
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.screenshot({ path: `/tmp/site-${width}.png`, fullPage: true })
   }
