@@ -4,25 +4,39 @@ import { pathToFileURL } from 'node:url'
 
 export async function getCatalog(root = process.cwd()) {
   const entries = await readdir(root, { withFileTypes: true })
+  const folders = entries
+    .filter(entry => entry.isDirectory() && !entry.name.startsWith('.') && !['node_modules', 'dist', 'src', 'public', 'scripts'].includes(entry.name))
+    .map(entry => ({ id: entry.name, folder: entry.name }))
+  try {
+    for (const entry of await readdir(`${root}/game`, { withFileTypes: true })) {
+      if (entry.isDirectory() && !entry.name.startsWith('.')) folders.push({ id: entry.name, folder: `game/${entry.name}` })
+    }
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+
   const apps = []
-  for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || ['node_modules', 'dist', 'src', 'public', 'scripts'].includes(entry.name)) continue
+  for (const { id, folder } of folders) {
     let html
-    try { html = await readFile(`${root}/${entry.name}/index.html`, 'utf8') } catch { continue }
-    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()
-    if (!title) throw new Error(`Missing HTML title: ${entry.name}`)
-    const log = execFileSync('git', ['log', '-1', '--format=%h|%cI', '--', entry.name], { cwd: root, encoding: 'utf8' }).trim()
-    let [hash, date] = log.split('|')
+    try { html = await readFile(`${root}/${folder}/index.html`, 'utf8') } catch { continue }
+    let metadata
     try {
-      const metadata = JSON.parse(await readFile(`${root}/${entry.name}/build-info.json`, 'utf8'))
-      if (typeof metadata.hash === 'string' && typeof metadata.date === 'string') {
-        hash = metadata.hash
-        date = metadata.date
-      }
+      metadata = JSON.parse(await readFile(`${root}/${folder}/build-info.json`, 'utf8'))
     } catch (error) {
       if (error.code !== 'ENOENT') throw error
     }
-    apps.push({ id: entry.name, title, path: `/${entry.name}/`, image: `/previews/${entry.name}.jpg`, hash: hash || null, date: date || null })
+    if (folder !== id && metadata?.listed !== true) continue
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()
+    if (!title) throw new Error(`Missing HTML title: ${folder}`)
+    let hash = metadata?.hash
+    let date = metadata?.date
+    if (typeof hash !== 'string' || typeof date !== 'string') {
+      const log = execFileSync('git', ['log', '-1', '--format=%h|%cI', '--', folder], { cwd: root, encoding: 'utf8' }).trim()
+      const [publishedHash, publishedDate] = log.split('|')
+      hash = publishedHash
+      date = publishedDate
+    }
+    apps.push({ id, title, path: `/${folder}/`, image: `/previews/${id}.jpg`, hash: hash || null, date: date || null })
   }
   const toxic = apps.findIndex(app => app.id === 'toxic-teammate')
   if (toxic !== -1) {

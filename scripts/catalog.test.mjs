@@ -24,3 +24,12 @@ test('featured catalog places Toxic Teammate immediately before Mortal Discus', 
   const apps = await getCatalog()
   assert.equal(apps.findIndex(app => app.id === 'toxic-teammate') + 1, apps.findIndex(app => app.id === 'mortal'))
 })
+
+test('catalog lists opted-in nested game releases at their published paths', async () => {
+  const apps = await getCatalog()
+  const metadata = JSON.parse(await readFile('game/troll-wave/build-info.json', 'utf8'))
+  assert.deepEqual(apps.find(app => app.id === 'troll-wave'), {
+    id: 'troll-wave', title: 'Troll Wave', path: '/game/troll-wave/',
+    image: '/previews/troll-wave.jpg', hash: metadata.hash, date: metadata.date,
+  })
+})
