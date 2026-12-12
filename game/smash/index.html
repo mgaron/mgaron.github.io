@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c0e">
+<title>SMASH — Kaiju Simulator</title>
+<link rel="preload" href="./cover.jpg" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff5023' d='M2 30 8 2H14L8 30ZM11 30 17 2H23L17 30ZM20 30 26 2H32L26 30Z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-C-uRaDPD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CsUKdcSj.css">
+</head><body>
+<canvas id="world" tabindex="-1"></canvas>
+<main id="lobby">
+<div class="art"></div><div class="shade"></div><div id="embers"></div>
+<form id="setup" autocomplete="off">
+<div class="brand"><i class="slashes"></i>Kaiju Simulator</div>
+<h1>SMASH</h1>
+<div class="cityTitle"><label for="city">Target city</label>
+<div id="light" role="group" aria-label="Time of day"><button type="button" aria-pressed="false"><span data-icon="sunrise"></span>Morning</button><button type="button" aria-pressed="true"><span data-icon="sunset"></span>Evening</button></div></div>
+<div class="field">
+<span data-icon="pin"></span><input required id="city" value="Tokyo, Japan" maxlength="80" placeholder="Enter a city" aria-autocomplete="list" aria-controls="places" spellcheck="false">
+<button type="button" id="random" title="Random city" aria-label="Random city" data-icon="dice"></button>
+<div id="places" hidden></div>
+</div>
+<div class="label">Kaiju power</div>
+<div class="powers">
+<button type="button" aria-pressed="true"><b>Inferno Breath</b></button>
+<button type="button" aria-pressed="false"><b>Thunder Stomp</b></button>
+<button type="button" aria-pressed="false"><b>Black Hole</b></button>
+</div>
+<div id="detail" aria-live="polite"></div>
+<button class="primary" type="submit">Start Rampage <span data-icon="arrow"></span></button>
+<div role="alert" id="message"></div>
+</form></main>
+<div id="hud" hidden>
+<div class="stats"><small id="location"></small><strong id="score">0</strong> <em> / <span id="goal">50</span></em><small id="progress">Buildings smashed</small><small id="trucks" hidden></small></div>
+<div id="jackpot" role="status" aria-live="polite" hidden><div><strong lang="ja"></strong><b></b></div></div>
+<div id="names"></div><div id="overlook" hidden>Skyline view · V to return</div>
+<div id="cross"></div><div id="toast"></div><div id="flash"></div>
+<div id="ability"><div class="tile"></div><div><small id="abilityName"></small><div id="meter"><i></i></div><span id="ready"></span></div></div>
+<div id="tips">WASD &nbsp; Move　 Mouse &nbsp; Look　 Click &nbsp; Smash　 Space &nbsp; Power　 R &nbsp; Roar　 V &nbsp; Skyline</div>
+<div id="touch"><div id="stick"><i></i></div><button id="roar">Roar</button><button id="hit">Smash</button><button id="cast">Power</button></div>
+<div id="source"></div>
+</div>
+<nav>
+<button id="vista" data-icon="city" title="Skyline view (V)" aria-label="Skyline view" hidden></button>
+<button id="pause" data-icon="pause" title="Pause" aria-label="Pause" hidden></button>
+<button id="help" title="Controls" aria-label="Controls"><span data-icon="game"></span><b>Controls</b></button>
+<button id="sound" aria-label="Mute" title="Mute" data-icon="sound"></button>
+<button id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen" data-icon="fullscreen"></button>
+</nav>
+<div id="overlay" hidden><section>
+<div class="brand"><i class="slashes"></i>Smash</div>
+<h2></h2><div id="info"></div>
+<div id="bindings" hidden>
+<p>Move <kbd>W A S D</kbd></p><p>Run <kbd>Left Shift</kbd></p><p>Look <kbd>Mouse / Arrows</kbd></p><p>Claw strike <kbd>Click / F</kbd></p><p>Use power <kbd>Space / Right click</kbd></p><p>Skyline view <kbd>V</kbd></p><p>Roar <kbd>R</kbd></p><p>Pause <kbd>Esc / P</kbd></p>
+<p class="mobile">Use the left stick to walk. Drag on the right to look around. Tap Smash or Power to attack, or Roar to bellow.</p>
+</div>
+<button id="continue" class="primary">Resume</button>
+<button id="quit">Back to setup</button>
+</section></div>
+</body></html>
