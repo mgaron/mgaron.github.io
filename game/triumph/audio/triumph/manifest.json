@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "cues": {
+    "hurt": [
+      "hurt--1797036712528426000.wav"
+    ],
+    "alarm-look-out": [
+      "alarm-look-out--1797039527911428000.wav"
+    ],
+    "mumble": [
+      "mumble--1797036561059490000.wav"
+    ],
+    "surprise": [
+      "surprise--1797036572327686000.wav",
+      "surprise--1797036577985308000.wav"
+    ],
+    "cry": [
+      "cry--1797036583026144000.wav"
+    ],
+    "scream": [
+      "scream--1797036589359885000.wav"
+    ],
+    "boast": [
+      "boast--1797036594795621000.wav"
+    ],
+    "crowd-where": [
+      "crowd-where--1797039516019841000.wav"
+    ]
+  }
+}
