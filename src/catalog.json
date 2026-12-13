@@ -64,6 +64,14 @@
     "date": "2026-12-05T11:46:15-05:00"
   },
   {
+    "id": "smash",
+    "title": "SMASH — Kaiju Simulator",
+    "path": "/game/smash/",
+    "image": "/previews/smash.jpg",
+    "hash": "f4a6a4a",
+    "date": "2026-12-12T18:28:44-05:00"
+  },
+  {
     "id": "troll-wave",
     "title": "Troll Wave",
     "path": "/game/troll-wave/",
