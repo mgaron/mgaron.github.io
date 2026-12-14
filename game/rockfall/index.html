@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c161b">
+<title>Rockfall — Val d’Oro</title>
+<link rel="preload" href="./cover.jpg" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffc629' d='M1 35 20 2l19 33z'/%3E%3Cpath d='M11 30 20 13l10 17-10-7z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BzFM2V5f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CP4Z1i_i.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="mountain" viewBox="0 0 56 40"><path fill="currentColor" stroke="none" d="M0 37 22 2l9 14 6-9 19 30H41L27 15l-5-8-9 19 10-9-7 13 9-5 7 12H0Zm34-17 9 11h5L37 13Z"/></symbol>
+ <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 5-3 8-6 8s-6-3-6-8ZM6 5H2c0 5 1 7 5 7m11-7h4c0 5-1 7-5 7m-5 4v4m-4 1h8"/></symbol>
+ <symbol id="pad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 3 5 10s-3 5-6 1H8c-3 4-7 6-6-1S4 5 7 5ZM6 11h4m-2-2v4m7-1h.2m2-2h.2"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="m5 4 7 8-7 8m8-16 7 8-7 8" stroke-width="3.4"/></symbol>
+ <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+</defs>
+</svg>
+<canvas id="world" hidden></canvas>
+<div id="home">
+  <div class="brand"><svg><use href="#mountain"/></svg>Val d’Oro <i></i><span>Swiss Alps</span></div>
+  <main>
+    <h1>Rockfall</h1>
+    <nav>
+      <button class="action" id="start"><svg><use href="#play"/></svg><span>Start run</span><svg><use href="#next"/></svg></button>
+      <button class="action alt" id="board"><svg><use href="#cup"/></svg><span>Leaderboard</span></button>
+      <button class="action alt" id="help"><svg><use href="#pad"/></svg><span>How to play</span></button>
+    </nav>
+  </main>
+  <footer>
+    <div class="controls"><kbd>←</kbd><kbd>→</kbd> Steer <kbd>Space</kbd> Brake</div>
+    <div id="best"><svg><use href="#cup"/></svg><div>Personal best<strong>0</strong></div></div>
+  </footer>
+</div>
+<div id="hud" hidden>
+  <div class="score"><small>Score</small><b id="score">0</b><span class="special" id="special"></span><span id="ability"></span><em id="combo"></em></div>
+  <div id="toast"></div>
+  <div class="speed"><b id="speed"></b> km/h <strong id="braking" hidden>Braking</strong></div>
+  <div class="track"><span id="distance"></span><div><i id="progress"></i></div><svg><use href="#flag"/></svg></div>
+  <div class="touch"><button data-move="left" aria-label="Steer left">‹</button><button data-move="brake">Brake</button><button data-move="right" aria-label="Steer right">›</button></div>
+</div>
+<div class="tools">
+  <button id="sound" aria-label="Mute sound"><svg><use href="#audio"/></svg></button>
+  <button id="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+  <button id="pauseButton" aria-label="Pause" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<dialog>
+  <button id="close" aria-label="Close"><svg><use href="#cross"/></svg></button>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>
