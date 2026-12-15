@@ -7,8 +7,8 @@
 <title>Rockfall — Val d’Oro</title>
 <link rel="preload" href="./cover.jpg" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffc629' d='M1 35 20 2l19 33z'/%3E%3Cpath d='M11 30 20 13l10 17-10-7z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BZTauumf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CP4Z1i_i.css">
+  <script type="module" crossorigin src="./assets/index-CJBBx198.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oMP1k-2A.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,6 +40,13 @@
   </main>
   <footer>
     <div class="controls"><kbd>←</kbd><kbd>→</kbd> Steer <kbd>Space</kbd> Brake</div>
+    <div id="tiltControl" hidden>
+      <button id="tilt" aria-pressed="false" aria-describedby="tiltStatus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(22 12 12)"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></g><path d="M2 8q1-4 5-6m15 14q-1 4-5 6"/></svg>
+        Tilt steering <i aria-hidden="true"></i>
+      </button>
+      <span id="tiltStatus" role="status"></span>
+    </div>
     <div id="best"><svg><use href="#cup"/></svg><div>Personal best<strong>0</strong></div></div>
   </footer>
 </div>
