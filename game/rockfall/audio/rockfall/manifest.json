@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "cues": {
+    "wrap": [
+      "wrap--1797892081453027000.wav",
+      "wrap--1797893115356470000.wav"
+    ],
+    "impact": [
+      "impact--1797892115560156000.wav",
+      "impact--1797892629869305000.wav",
+      "impact--1797893136359979000.wav"
+    ],
+    "reward": [
+      "reward--1797892121202327000.wav",
+      "reward--1797892670325222000.wav",
+      "reward--1797893160347611000.wav"
+    ],
+    "approach": [
+      "approach--1797892149523199000.wav",
+      "approach--1797892560817058000.wav",
+      "approach--1797893085219315000.wav",
+      "approach--1797893604870331000.wav"
+    ],
+    "penalty": [
+      "penalty--1797892715120775000.wav",
+      "penalty--1797893174865634000.wav"
+    ],
+    "unmute": [
+      "unmute--1797892766196252000.wav",
+      "unmute--1797893343965409000.wav"
+    ],
+    "start": [
+      "start--1797893198638496000.wav"
+    ],
+    "brake": [
+      "brake--1797893232029767000.wav"
+    ],
+    "rattle": [
+      "rattle--1797893243804649000.wav"
+    ],
+    "bounce": [
+      "bounce--1797893274161071000.wav"
+    ],
+    "special": [
+      "special--1797893284867452000.wav"
+    ],
+    "coin": [
+      "coin--1797893319846356000.wav"
+    ],
+    "approach-tech-bro": [
+      "approach-tech-bro--1797901063898949000.wav"
+    ],
+    "impact-tech-bro": [
+      "impact-tech-bro--1797901190905893000.wav"
+    ]
+  }
+}
