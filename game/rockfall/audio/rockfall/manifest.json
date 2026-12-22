@@ -8,7 +8,8 @@
     "impact": [
       "impact--1797892115560156000.wav",
       "impact--1797892629869305000.wav",
-      "impact--1797893136359979000.wav"
+      "impact--1797893136359979000.wav",
+      "impact--1797892597968520000.wav"
     ],
     "reward": [
       "reward--1797892121202327000.wav",
@@ -48,10 +49,57 @@
       "coin--1797893319846356000.wav"
     ],
     "approach-tech-bro": [
-      "approach-tech-bro--1797901063898949000.wav"
+      "approach-tech-bro--1797901063898949000.wav",
+      "approach-tech-bro--1797956807772258000.wav",
+      "approach-tech-bro--1797956690409524000.wav",
+      "approach-tech-bro--1797956787980769000.wav",
+      "approach-tech-bro--1797956793323466000.wav",
+      "approach-tech-bro--1797956795916715000.wav",
+      "approach-tech-bro--1797956798715520000.wav",
+      "approach-tech-bro--1797956801564544000.wav",
+      "approach-tech-bro--1797956805040479000.wav"
     ],
     "impact-tech-bro": [
       "impact-tech-bro--1797901190905893000.wav"
+    ],
+    "slap": [
+      "slap--splat-pop.wav",
+      "slap--splat-splash.wav",
+      "slap--splat-heavy.wav"
+    ],
+    "approach-influencer": [
+      "approach-influencer--1797953566585883000.wav",
+      "approach-influencer--1797953528024324000.wav",
+      "approach-influencer--1797953553477569000.wav"
+    ],
+    "impact-influencer": [
+      "impact-influencer--1797953622789587000.wav",
+      "impact-influencer--1797953598721875000.wav",
+      "impact-influencer--1797953615201301000.wav"
+    ],
+    "ignite": [
+      "ignite--1797953727284465000.wav",
+      "ignite--1797953706913134000.wav",
+      "ignite--1797953714630974000.wav",
+      "ignite--1797953717706712000.wav"
+    ],
+    "approach-politician": [
+      "approach-politician--1797956820730947000.wav",
+      "approach-politician--1797901331281132000.wav"
+    ],
+    "impact-politician": [
+      "impact-politician--1797956829222194000.wav",
+      "impact-politician--1797901380964002000.wav"
+    ],
+    "approach-product-manager": [
+      "approach-product-manager--1797956878097813000.wav",
+      "approach-product-manager--1797956840725434000.wav",
+      "approach-product-manager--1797956844512812000.wav",
+      "approach-product-manager--1797956848102865000.wav",
+      "approach-product-manager--1797956851247208000.wav"
+    ],
+    "impact-insurance-executive": [
+      "impact-insurance-executive--1797957164886919000.wav"
     ]
   }
 }
