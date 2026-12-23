@@ -20,8 +20,8 @@
     "title": "Autumn Leaves · 2025 & 2026",
     "path": "/fall26/",
     "image": "/previews/fall26.jpg",
-    "hash": null,
-    "date": null
+    "hash": "64894ed",
+    "date": "2026-12-22T23:09:43-05:00"
   },
   {
     "id": "toxic-teammate",
@@ -62,6 +62,14 @@
     "image": "/previews/diggity.jpg",
     "hash": "6b08ce6",
     "date": "2026-12-05T11:46:15-05:00"
+  },
+  {
+    "id": "nitro-hop",
+    "title": "Nitro Hop • A Nitrogen Cycle Adventure",
+    "path": "/game/nitro-hop/",
+    "image": "/previews/nitro-hop.jpg",
+    "hash": "d39fe8c",
+    "date": "2026-12-23T09:18:37-05:00"
   },
   {
     "id": "rockfall",
