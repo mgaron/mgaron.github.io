@@ -23,7 +23,7 @@ try {
       const paths = await page.locator('.app-card').evaluateAll(els => els.map(el => el.getAttribute('href')))
       const expected = [...catalog].sort((a, b) => {
         if (order === 'title') return a.title.localeCompare(b.title)
-        const delta = Date.parse(b.date) - Date.parse(a.date)
+        const delta = Date.parse(b.date || '1970-01-01') - Date.parse(a.date || '1970-01-01')
         return (order === 'newest' ? delta : -delta) || a.title.localeCompare(b.title)
       }).map(app => app.path)
       assert.deepEqual(paths, expected)

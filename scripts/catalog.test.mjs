@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 
 test('catalog discovers deployed applications and uses each application’s own publish history', async () => {
   const apps = await getCatalog()
-  for (const id of ['mortal', 'fall25', 'discus', 'toxic-teammate']) {
+  for (const id of ['mortal', 'fall25', 'fall26', 'discus', 'toxic-teammate']) {
     const app = apps.find(app => app.id === id)
     assert.ok(app, `Missing ${id}`)
     assert.equal(app.path, `/${id}/`)

@@ -11,7 +11,18 @@ npm ci
 npm run dev
 ```
 
+Run `npm run dev:host` to listen on all IPv4 interfaces. On another device on the same network, open the network URL Vite prints. The default `npm run dev` stays local.
+
 The root is the new directory. `/mortal/`, `/fall25/`, and `/discus/` serve the existing static applications. Cards use one column on mobile, two from 768px, and three from 1100px. The default Featured order places Toxic Teammate immediately before Mortal Discus; the sort selector also supports random, newest, oldest, and title.
+
+## Autumn Leaves
+
+Open `/fall26/` in the development or preview server. This Vue app is a second Vite entry. Its full-resolution 2026 JPEGs and WebP previews are copied into the build. Downloads for 2025 link to the existing `/fall25/photos/` directory. No network requests to a weather service or local photo imports are needed to build the site.
+
+- `npm run fall:weather` refreshes the May 1 through December 21 daily [Open-Meteo archive](https://open-meteo.com/en/docs/historical-weather-api) for both years at 42.347, −71.125, Eastern time. Data adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `npm run fall:photos` uses `~/Downloads/fall2026` by default. Pass another JPEG folder with `npm run fall:photos -- /path/to/photos`. The importer reads local EXIF capture dates, measures both seasons using the same 100 × 100 HSV sample, and writes thumbnails and the manifest. Colors describe the entire frame. Daily and period color shares weight each photo equally.
+- The importer removes GPS tags from 2026 downloads with ExifTool before copying them into the repository. The build also strips GPS tags from the deployed 2025 downloads and coordinates from the deployed 2025 manifest. The 2025 source archive still contains location data. Use `npm run preview` after building to check the public files. The bundled ExifTool requires Perl on macOS or Linux.
+- With the preview server running, `npm run test:fall` checks responsive layouts, year comparisons, filtering and original downloads in Chrome.
 
 ## Catalog and previews
 

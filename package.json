@@ -3,27 +3,39 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": "^24.0.0" },
+  "engines": {
+    "node": "^24.0.0"
+  },
   "scripts": {
     "dev": "node scripts/catalog.mjs && vite --host 127.0.0.1",
+    "dev:host": "node scripts/catalog.mjs && vite --host 0.0.0.0",
     "build": "node scripts/catalog.mjs && vue-tsc --noEmit && vite build && node scripts/copy-apps.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "screenshots": "node scripts/screenshots.mjs",
-    "test": "node --test scripts/catalog.test.mjs",
-    "test:browser": "node scripts/check-browser.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "test:browser": "node scripts/check-browser.mjs",
+    "test:fall": "node scripts/check-fall.mjs",
+    "fall:photos": "node scripts/fall-photos.mjs",
+    "fall:weather": "node scripts/fall-weather.mjs"
   },
   "dependencies": {
-    "vue": "^3.5.45"
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@lucide/vue": "^1.95.0",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@vitejs/plugin-vue": "^6.1.2",
     "autoprefixer": "^10.6.2",
+    "exifr": "^7.1.3",
+    "exiftool-vendored.pl": "^13.69.0",
     "playwright": "^1.65.1",
     "postcss": "^8.5.33",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.5",
     "vue-tsc": "^3.3.14"
   }
 }
