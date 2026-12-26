@@ -16,7 +16,11 @@ try {
     assert.deepEqual(await page.locator('.app-card').evaluateAll(els => els.map(el => el.getAttribute('href'))), catalog.map(app => app.path))
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `Overflow at ${width}`)
     assert.equal(await page.locator('.card-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), columns)
-    await page.locator('.app-card').last().scrollIntoViewIfNeeded()
+    // On a long mobile grid, a jump to the last card skips lazy previews in the middle.
+    for (const card of await page.locator('.app-card').all()) {
+      await card.scrollIntoViewIfNeeded()
+      await card.locator('img').evaluate(image => image.decode())
+    }
     await page.waitForFunction(() => [...document.querySelectorAll('.card-image')].every(image => image.complete && image.naturalWidth > 0))
     for (const order of ['title', 'newest', 'oldest']) {
       await page.selectOption('#sort', order)

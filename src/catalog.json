@@ -56,6 +56,14 @@
     "date": "2026-12-08T20:14:10-05:00"
   },
   {
+    "id": "black-kite",
+    "title": "Black Kite — Village Control",
+    "path": "/game/black-kite/",
+    "image": "/previews/black-kite.jpg",
+    "hash": "6bba71e",
+    "date": "2026-12-26T18:49:23-05:00"
+  },
+  {
     "id": "diggity",
     "title": "Diggity — Countertop Racing",
     "path": "/game/diggity/",

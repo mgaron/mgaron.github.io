@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Black Kite — Village Control</title>
+    <meta name="theme-color" content="#101214" />
+    <link rel="icon" href="./kite.svg" />
+    <script type="module" crossorigin src="./assets/index-CatqjgJq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cqzf6uRs.css">
+  </head>
+  <body>
+    <div id="game">
+      <header id="top"></header>
+      <main id="view">
+        <div id="sensor">
+          <div id="field">
+            <div id="terrain"><canvas id="relief"></canvas></div>
+            <canvas id="territory" width="2048" height="1024"></canvas>
+            <canvas id="action"></canvas>
+            <svg
+              id="paths"
+              width="100%"
+              height="100%"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            ></svg>
+          </div>
+          <canvas id="elements"></canvas>
+          <div id="markers"></div>
+        </div>
+        <div id="optics"></div>
+        <div id="noise"></div>
+        <div id="glass"></div>
+
+        <div id="cross"><i></i><i></i><i></i><i></i></div>
+        <div id="hud"></div>
+        <div id="building-tip" hidden></div>
+        <div id="messages"></div>
+        <div id="tray"></div>
+      </main>
+      <footer id="orders"></footer>
+    </div>
+    <dialog id="dialog"></dialog>
+  </body>
+</html>
