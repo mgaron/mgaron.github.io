@@ -28,5 +28,11 @@
     "model": "GPT-6",
     "wentWell": "This was the first time I playfully built a game. I still hesitated a bit; it's obviously dumb, and has no real appeal to anyone else. I got hooked anyway!",
     "wentWrong": "It's hard. The sequence of opponents isn't great. There's no story to explain why the Discus dude is fighting these enemies."
+  },
+  "astro-risk": {
+    "rating": 4,
+    "model": "GPT-6.2",
+    "wentWell": "There's a nugget of economy+fight in this game that I had fun tinkering with.",
+    "wentWrong": "Without using autopilot, the UX is too slow and mouse-dependent to be effective."
   }
 }
