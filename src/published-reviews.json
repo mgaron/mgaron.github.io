@@ -40,5 +40,11 @@
     "model": "GPT-6.2",
     "wentWell": "Inspired from popular media, this is a CTF game that takes place on a realistic simulation of the moon. There are tiny dopamine hits when calling for base support, disabling the enemy rover, and scoring.",
     "wentWrong": "I struggled to choose between a lunar rover simulation and a game. I ended up kinda making both, pushing the simulation bits into the Explore mode."
+  },
+  "black-kite": {
+    "rating": 2,
+    "model": "GPT-6.3",
+    "wentWell": "I'm thinking a lot about modern drone warfare. This version of the game is an early experiment.",
+    "wentWrong": "It's not fun yet. I've won once!"
   }
 }
