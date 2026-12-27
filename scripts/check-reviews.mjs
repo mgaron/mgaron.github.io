@@ -27,9 +27,19 @@ try {
   await context.setOffline(true)
   await page.reload()
   await page.waitForSelector('.app-card')
-  const open = (name) => page.locator('li').filter({ hasText: name }).locator('.review-link').click()
+  const showDrafts = () =>
+    page.locator('.review-tools').getByRole('button', { name: 'My local drafts' }).click()
+  const draftLink = '.review-link:not(.published-link)'
+  assert.equal(await page.locator(draftLink).count(), 0)
+  await showDrafts()
+  const open = (name) =>
+    page
+      .locator('li')
+      .filter({ has: page.locator('.app-card', { hasText: name }) })
+      .locator(draftLink)
+      .click()
   const star = (n) => page.locator('dialog input[value="' + n + '"]').check()
-  const save = () => page.getByRole('button', { name: 'Save review' }).click()
+  const save = () => page.getByRole('button', { name: 'Save draft' }).click()
   await open('Black Kite')
   await star(4)
   await page.getByLabel('Model used').fill('Model Alpha')
@@ -44,8 +54,11 @@ try {
   assert.deepEqual((await paths()).slice(0, 2), ['/game/black-kite/', '/game/nitro-hop/'])
   await page.selectOption('#sort', 'lowest')
   assert.deepEqual((await paths()).slice(0, 2), ['/game/nitro-hop/', '/game/black-kite/'])
+  assert.equal(await page.locator('.publish-tools').count(), 0)
   await page.reload()
   await search.fill('alpha formations PACING')
+  await page.locator('.no-results').waitFor()
+  await showDrafts()
   assert.deepEqual(await paths(), ['/game/black-kite/'])
   await page.locator('.app-card img').evaluate((img) => img.decode())
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -60,30 +73,28 @@ try {
   await star(5)
   await page.screenshot({ path: '/tmp/collection-mobile.png' })
   await save()
-  assert.equal(await page.locator('.mini-stars .filled').count(), 5)
+  assert.equal(await page.locator(draftLink + ' .mini-stars .filled').count(), 5)
   const pending = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Export' }).click()
   const data = await readFile(await (await pending).path())
   assert.equal(JSON.parse(data)['black-kite'].rating, 5)
   await open('Black Kite')
-  await page.getByRole('button', { name: 'Delete review' }).click()
+  await page.getByRole('button', { name: 'Delete draft' }).click()
   await page.getByRole('button', { name: 'Delete', exact: true }).click()
   await page.locator('.no-results').waitFor()
   page.once('dialog', (dialog) => dialog.accept())
   await page
     .locator('input[type=file]')
     .setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer: data })
-  await page.locator('.mini-stars').waitFor()
+  await page.locator(draftLink + ' .mini-stars').waitFor()
   assert.deepEqual(await paths(), ['/game/black-kite/'])
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'bad.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from('{"black-kite":{"rating":6}}'),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'bad.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{"black-kite":{"rating":6}}'),
+  })
   await page.getByText(/Your saved reviews are unchanged/).waitFor()
-  assert.equal(await page.locator('.mini-stars .filled').count(), 5)
+  assert.equal(await page.locator(draftLink + ' .mini-stars .filled').count(), 5)
   assert.deepEqual(errors, [])
   console.log(
     'Verified offline reload, search, rating sorts, edits, deletion, export, import, and invalid backup protection.',

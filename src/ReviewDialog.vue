@@ -3,7 +3,7 @@ import { computed, nextTick, ref } from 'vue'
 import { Star, Trash2, X, HardDrive } from '@lucide/vue'
 import type { Review, Reviews } from './reviews'
 
-const props = defineProps<{ reviews: Reviews; error: string }>()
+const props = defineProps<{ reviews: Reviews; published: Reviews; error: string }>()
 const emit = defineEmits<{ save: [id: string, review: Review | null] }>()
 const dialog = ref<HTMLDialogElement>()
 const id = ref('')
@@ -24,9 +24,8 @@ const models = computed(() =>
 async function open(key: string, name: string) {
   id.value = key
   title.value = name
-  draft.value = props.reviews[key]
-    ? { ...props.reviews[key] }
-    : { rating: 0, model: '', wentWell: '', wentWrong: '' }
+  const initial = props.reviews[key] ?? props.published[key]
+  draft.value = initial ? { ...initial } : { rating: 0, model: '', wentWell: '', wentWrong: '' }
   hovered.value = 0
   confirming.value = false
   await nextTick()
@@ -49,7 +48,7 @@ defineExpose({ open, close: () => dialog.value?.close() })
   <dialog class="review-dialog" ref="dialog" aria-labelledby="review-title">
     <form @submit.prevent="save" autocomplete="off">
       <div class="dialog-header">
-        <span class="collection-label">MY REVIEW</span>
+        <span class="collection-label">LOCAL DRAFT</span>
         <button class="icon-button" type="button" aria-label="Close review" @click="dialog?.close()">
           <X :size="20" />
         </button>
@@ -103,7 +102,7 @@ defineExpose({ open, close: () => dialog.value?.close() })
       <p class="privacy"><HardDrive :size="15" /> Saved only in this browser on this device.</p>
       <p v-if="error" role="alert">{{ error }}</p>
       <div v-if="confirming" class="dialog-actions">
-        <span>Delete this review?</span>
+        <span>Delete this draft?</span>
         <button type="button" class="plain" @click="confirming = false">Keep</button>
         <button type="button" class="danger" @click="emit('save', id, null)">Delete</button>
       </div>
@@ -112,13 +111,13 @@ defineExpose({ open, close: () => dialog.value?.close() })
           v-if="reviews[id]"
           type="button"
           class="icon-button remove"
-          aria-label="Delete review"
+          aria-label="Delete draft"
           @click="confirming = true"
         >
           <Trash2 :size="18" />
         </button>
         <button type="button" class="plain" @click="dialog?.close()">Cancel</button>
-        <button type="submit" class="primary">Save review</button>
+        <button type="submit" class="primary">Save draft</button>
       </div>
     </form>
   </dialog>

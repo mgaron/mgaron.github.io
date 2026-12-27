@@ -2,6 +2,9 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Download, Upload, Search, Star, Pencil, X, Check, CloudOff } from '@lucide/vue'
 import ReviewDialog from './ReviewDialog.vue'
+import PublishedReview from './PublishedReview.vue'
+import PublishReview from './PublishReview.vue'
+import publicData from './published-reviews.json'
 import {
   normalize,
   matches,
@@ -13,6 +16,10 @@ import {
 } from './reviews'
 import catalog from './catalog.json'
 
+const owner = import.meta.env.MODE === 'review-editor'
+const published = ref<Reviews>(parseReviews(JSON.stringify(publicData)))
+const drafts = ref(owner)
+const publication = ref('')
 const query = ref('')
 const reviews = ref<Reviews>({})
 const editor = ref<InstanceType<typeof ReviewDialog>>()
@@ -21,6 +28,13 @@ const message = ref('')
 const backup = ref<HTMLInputElement>()
 const offlineReady = ref<boolean | null>(null)
 const catalogItems = catalog.map((app) => ({ ...app, title: titleText(app.title) }))
+const visibleReviews = computed(() =>
+  drafts.value ? { ...published.value, ...reviews.value } : published.value,
+)
+function publishedChange(latest: Reviews, commit: string) {
+  published.value = latest
+  publication.value = 'Pushed ' + commit.slice(0, 7) + '. GitHub Pages is rebuilding.'
+}
 const totalReviews = computed(() => Object.keys(reviews.value).length)
 
 function load() {
@@ -37,7 +51,16 @@ function sync(event: StorageEvent) {
 }
 onMounted(() => {
   window.addEventListener('storage', sync)
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  if (owner) {
+    fetch('/api/review')
+      .then((r) => r.json())
+      .then((data) => {
+        published.value = parseReviews(JSON.stringify(data))
+      })
+      .catch(() => {
+        error.value = 'Could not load current publications. Reload the local editor.'
+      })
+  } else if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     navigator.serviceWorker.ready.then(() => {
       offlineReady.value = true
     })
@@ -72,7 +95,7 @@ function save(id: string, review: Review | null) {
     })
   ) {
     editor.value?.close()
-    message.value = review ? 'Review saved on this device.' : 'Review deleted.'
+    message.value = review ? 'Draft saved on this device.' : 'Local draft deleted.'
   }
 }
 function exportReviews() {
@@ -125,12 +148,12 @@ const randomOrder = ref(shuffle(catalogItems))
 const apps = computed(() => {
   const terms = normalize(query.value).split(' ').filter(Boolean)
   const items = sort.value === 'random' ? randomOrder.value : catalogItems
-  const results = items.filter((app) => matches(terms, app.title, app.path, reviews.value[app.id]))
+  const results = items.filter((app) => matches(terms, app.title, app.path, visibleReviews.value[app.id]))
   if (sort.value === 'featured' || sort.value === 'random') return results
   return results.sort((a, b) => {
     if (sort.value === 'highest' || sort.value === 'lowest') {
-      const left = reviews.value[a.id]?.rating,
-        right = reviews.value[b.id]?.rating
+      const left = visibleReviews.value[a.id]?.rating,
+        right = visibleReviews.value[b.id]?.rating
       if (!left || !right) return Number(!!right) - Number(!!left)
       return sort.value === 'highest' ? right - left : left - right
     }
@@ -160,7 +183,14 @@ function titleText(title: string) {
   <div class="site-shell">
     <header class="site-header flex items-center justify-between">
       <a class="wordmark" href="/" aria-label="Mike Garon home">mg<span class="dot">.</span></a>
-      <span class="header-note">A personal collection</span>
+      <button
+        v-if="owner || totalReviews || drafts"
+        class="header-note mode-switch"
+        @click="drafts = !drafts"
+      >
+        {{ drafts ? 'View public collection' : 'My local drafts' }}
+      </button>
+      <span v-else class="header-note">A personal collection</span>
     </header>
     <main>
       <section class="intro" aria-labelledby="page-title">
@@ -172,6 +202,26 @@ function titleText(title: string) {
         </p>
       </section>
       <section aria-label="Applications" class="collection">
+        <div v-if="drafts" class="draft-notice">
+          <strong>{{ owner ? 'Local review editor' : 'Local drafts' }}</strong>
+          <p>
+            {{
+              owner
+                ? 'Save a draft, then preview and publish it from its card. Only that review will be shared.'
+                : 'These drafts stay in this browser. The site owner can export them here and import them in the local editor.'
+            }}
+          </p>
+        </div>
+        <div v-if="publication" class="publish-status" role="status">
+          {{ publication }}
+          <a
+            href="https://github.com/mgaron/mgaron.github.io/actions/workflows/pages.yml"
+            target="_blank"
+            rel="noopener"
+            >Check deployment ↗</a
+          >
+          <button aria-label="Dismiss" @click="publication = ''"><X :size="16" /></button>
+        </div>
         <div class="collection-toolbar">
           <p class="collection-label">
             THE COLLECTION
@@ -213,7 +263,11 @@ function titleText(title: string) {
         </p>
         <ul v-else class="card-grid">
           <li v-for="app in apps" :key="app.id">
-            <a class="app-card" :href="app.path" :aria-label="`Open ${app.title}`">
+            <a
+              class="app-card"
+              :href="owner ? 'https://mgaron.github.io' + app.path : app.path"
+              :aria-label="`Open ${app.title}`"
+            >
               <img class="card-image" :src="app.image" alt="" loading="lazy" width="1200" height="900" />
               <div class="card-shade"></div>
               <div class="card-top">
@@ -233,7 +287,9 @@ function titleText(title: string) {
                 >
               </div>
             </a>
+            <PublishedReview v-if="published[app.id]" :title="app.title" :review="published[app.id]" />
             <button
+              v-if="drafts"
               class="review-link"
               :aria-label="
                 reviews[app.id]
@@ -247,31 +303,55 @@ function titleText(title: string) {
                   <Star v-for="n in 5" :key="n" :size="16" :class="{ filled: n <= reviews[app.id].rating }" />
                 </span>
                 <span class="model-name">{{ reviews[app.id].model }}</span>
-                <Pencil :size="14" /> Edit
+                <Pencil :size="14" /> Edit draft
               </template>
-              <template v-else><Star :size="16" /> Rate &amp; review</template>
+              <template v-else
+                ><Star :size="16" />
+                {{ owner && published[app.id] ? 'Edit as draft' : 'Rate & review' }}</template
+              >
             </button>
+            <PublishReview
+              v-if="owner && drafts"
+              :id="app.id"
+              :title="app.title"
+              :draft="reviews[app.id]"
+              :published="published[app.id]"
+              @published="publishedChange"
+            />
           </li>
         </ul>
         <aside class="review-tools" aria-label="My reviews">
           <div>
             <p class="collection-label">
-              MY REVIEWS <span>{{ totalReviews }}</span>
+              LOCAL DRAFTS <span>{{ totalReviews }}</span>
             </p>
-            <p>Stored only in this browser. Export a backup before clearing site data.</p>
+            <p v-if="drafts">Stored only in this browser. Export a backup before clearing site data.</p>
+            <p v-else>Keep personal notes and star ratings in this browser.</p>
             <p v-if="offlineReady" class="offline"><Check :size="14" /> Collection ready offline</p>
             <p v-else-if="offlineReady === false" class="offline">
               <CloudOff :size="14" /> Offline cache unavailable
             </p>
           </div>
           <div class="backup-actions">
-            <button @click="exportReviews" :disabled="!totalReviews"><Download :size="15" /> Export</button>
-            <button @click="backup?.click()"><Upload :size="15" /> Import</button>
+            <button @click="drafts = !drafts">
+              {{ drafts ? 'View public collection' : 'My local drafts' }}
+            </button>
+            <button v-if="drafts" @click="exportReviews" :disabled="!totalReviews">
+              <Download :size="15" /> Export
+            </button>
+            <button v-if="drafts" @click="backup?.click()"><Upload :size="15" /> Import</button>
             <input ref="backup" type="file" accept=".json,application/json" hidden @change="importReviews" />
           </div>
-          <p role="status">{{ message }}</p>
+          <p v-if="drafts" role="status">{{ message }}</p>
         </aside>
-        <ReviewDialog ref="editor" :reviews="reviews" :error="error" @save="save" />
+        <ReviewDialog
+          v-if="drafts"
+          ref="editor"
+          :reviews="reviews"
+          :published="owner ? published : {}"
+          :error="error"
+          @save="save"
+        />
       </section>
     </main>
     <footer class="site-footer">
