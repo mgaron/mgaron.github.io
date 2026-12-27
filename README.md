@@ -28,13 +28,13 @@ Open `/fall26/` in the development or preview server. This Vue app is a second V
 
 Search matches words across titles, paths, model names and review notes. Choose **Highest rated** or **Lowest rated** to rank the collection. Unrated cards come last. Visitors can select the stars beneath a game title to read Mike’s review.
 
-Open **My local drafts** below the cards to write personal reviews in this browser. When viewing drafts, personal ratings take precedence over public ones for sorting and search. **Export** saves a JSON backup. **Import** merges by collection ID and asks before replacing existing entries.
+The public site shows published reviews only. It leaves any older drafts in browser storage untouched. In the local editor, use **My local drafts** to return to editing from the public view. When viewing drafts, personal ratings take precedence over public ones for sorting and search. **Export** saves a JSON backup. **Import** merges by collection ID and asks before replacing existing entries.
 
-After the first visit to the production site, look for **Collection ready offline** below the cards. The service worker caches the index and previews so you can reopen the list and edit drafts offline. Games may still need a connection. To test this locally, run `npm run build`, start `npm run preview`, then run `npm run test:reviews` in another terminal.
+After the first visit to the production site, look for **Collection ready offline** in the footer. The service worker caches the index and previews so you can browse published reviews offline. Games may still need a connection. To test this locally, run `npm run build`, start `npm run preview`, then run `npm run test:reviews` in another terminal. Set `TEST_DRAFT_URL` to a separate local `npm run dev` URL to also exercise private editing.
 
 ## Publish a review as the site owner
 
-1. Run `npm run reviews` in this checkout and open [the local editor](http://127.0.0.1:5188/). It uses a separate browser storage area. To reuse drafts from the live site, choose **My local drafts** and **Export** there, then **Import** in the editor. Importing keeps drafts private.
+1. Run `npm run reviews` in this checkout and open [the local editor](http://127.0.0.1:5188/). It uses a separate browser storage area. To reuse an existing backup, choose **Import** in the editor. Importing keeps drafts private.
 2. Choose **Rate & review** on a game. Give it 1–5 stars, add the model and notes about what went well or wrong, and choose **Save draft**. You can do this offline. Back up drafts before clearing browser storage.
 3. When online, choose **Publish review** on that card, check the preview, then choose **Publish to site**. The editor uses your local Git credentials to commit only `src/published-reviews.json` and push to `origin/main`. Start with main in sync and that file clean. Follow the [Pages deployment](https://github.com/mgaron/mgaron.github.io/actions/workflows/pages.yml) to see when the update goes live.
 4. Use **Publish changes** to update the review or **Unlist** to remove it from the collection. Unlisting keeps your draft. Published versions remain in public Git history. Deleting a local draft leaves any published review in place.

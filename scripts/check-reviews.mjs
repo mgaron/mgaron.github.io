@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { storageKey } from '../src/reviews.ts'
 
 const browser = await chromium.launch({ channel: 'chrome' })
 const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
@@ -55,9 +56,42 @@ try {
   await page.locator('.no-results button').click()
   assert.deepEqual(await paths(), initial)
 
-  await context.setOffline(true)
-  await page.reload()
-  await page.waitForSelector('.app-card')
+  const privateDraft = JSON.stringify({
+    'black-kite': { rating: 5, model: 'PrivateDraftFixture', wentWell: '', wentWrong: '' },
+  })
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [storageKey, privateDraft])
+  for (const offline of [false, true]) {
+    await context.setOffline(offline)
+    await page.reload()
+    await page.waitForSelector('.app-card')
+    assert.equal(
+      await page.locator('.review-tools, .mode-switch, .draft-notice, .review-link, .publish-tools').count(),
+      0,
+    )
+    assert.equal(await page.getByText(/local drafts/i).count(), 0)
+    assert.equal(await page.evaluate((key) => localStorage.getItem(key), storageKey), privateDraft)
+    await search.fill('PrivateDraftFixture')
+    await page.locator('.no-results').waitFor()
+    await search.fill('')
+    assert.deepEqual(await paths(), initial)
+  }
+  assert.deepEqual(errors, [])
+  console.log(
+    'Verified public reviews, search, offline reload, hidden draft controls and intact browser drafts.',
+  )
+  if (process.env.TEST_DRAFT_URL) {
+    await context.setOffline(false)
+    await page.goto(process.env.TEST_DRAFT_URL)
+    await page.waitForSelector('.app-card')
+    await checkDrafts(page, search, paths)
+    assert.deepEqual(errors, [])
+  }
+} finally {
+  await browser.close()
+}
+
+// Exercise the local development build separately from the read-only public site.
+async function checkDrafts(page, search, paths) {
   const showDrafts = () =>
     page.locator('.review-tools').getByRole('button', { name: 'My local drafts' }).click()
   const draftLink = '.review-link:not(.published-link)'
@@ -128,10 +162,5 @@ try {
   })
   await page.getByText(/Your saved reviews are unchanged/).waitFor()
   assert.equal(await page.locator(draftLink + ' .mini-stars .filled').count(), 5)
-  assert.deepEqual(errors, [])
-  console.log(
-    'Verified offline reload, search, rating sorts, edits, deletion, export, import, and invalid backup protection.',
-  )
-} finally {
-  await browser.close()
+  console.log('Verified local drafts, rating sorts, edits, deletion and backup restore.')
 }

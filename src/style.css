@@ -109,7 +109,7 @@ option { color: var(--text); background: var(--page); }
 .review-tools .collection-label { color: var(--text); margin-bottom: 6px; }
 .review-tools [role=status] { flex-basis: 100%; }
 .review-tools [role=status]:empty { display: none; }
-.offline { margin-top: 5px; gap: 4px; font-size: 12px; color: var(--focus); }
+.offline { gap: 4px; font-size: 12px; color: var(--focus); }
 .backup-actions button, .primary, .plain, .danger { border-radius: 8px; min-height: 40px; padding: 8px 14px; font-weight: 500; }
 .backup-actions button, .plain { border: 1px solid var(--control-border); color: var(--control); }
 .backup-actions button:enabled:hover, .plain:hover { border-color: var(--focus); }

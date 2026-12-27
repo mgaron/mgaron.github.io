@@ -17,6 +17,7 @@ import {
 import catalog from './catalog.json'
 
 const owner = import.meta.env.MODE === 'review-editor'
+const allowDrafts = owner || import.meta.env.DEV
 const published = ref<Reviews>(parseReviews(JSON.stringify(publicData)))
 const drafts = ref(owner)
 const publication = ref('')
@@ -45,12 +46,15 @@ function load() {
     error.value = 'Reviews could not be loaded. Check browser storage before saving.'
   }
 }
-load()
 function sync(event: StorageEvent) {
   if (event.key === null || event.key === storageKey) load()
 }
+if (allowDrafts) {
+  load()
+  onMounted(() => window.addEventListener('storage', sync))
+  onUnmounted(() => window.removeEventListener('storage', sync))
+}
 onMounted(() => {
-  window.addEventListener('storage', sync)
   if (owner) {
     fetch('/api/review')
       .then((r) => r.json())
@@ -67,11 +71,8 @@ onMounted(() => {
     navigator.serviceWorker.register('/collection-worker.js').catch(() => {
       if (!navigator.serviceWorker.controller) offlineReady.value = false
     })
-  } else {
-    offlineReady.value = false
   }
 })
-onUnmounted(() => window.removeEventListener('storage', sync))
 
 // Merge with the latest storage snapshot so another tab's edits to other games survive.
 function update(change: (latest: Reviews) => void) {
@@ -184,7 +185,7 @@ function titleText(title: string) {
     <header class="site-header flex items-center justify-between">
       <a class="wordmark" href="/" aria-label="Mike Garon home">mg<span class="dot">.</span></a>
       <button
-        v-if="owner || totalReviews || drafts"
+        v-if="allowDrafts && (owner || totalReviews || drafts)"
         class="header-note mode-switch"
         @click="drafts = !drafts"
       >
@@ -202,13 +203,13 @@ function titleText(title: string) {
         </p>
       </section>
       <section aria-label="Applications" class="collection">
-        <div v-if="drafts" class="draft-notice">
+        <div v-if="allowDrafts && drafts" class="draft-notice">
           <strong>{{ owner ? 'Local review editor' : 'Local drafts' }}</strong>
           <p>
             {{
               owner
                 ? 'Save a draft, then preview and publish it from its card. Only that review will be shared.'
-                : 'These drafts stay in this browser. The site owner can export them here and import them in the local editor.'
+                : 'These drafts stay in this browser. Export a backup to move them to the local editor.'
             }}
           </p>
         </div>
@@ -291,7 +292,7 @@ function titleText(title: string) {
               <PublishedReview v-if="published[app.id]" :title="app.title" :review="published[app.id]" />
             </div>
             <button
-              v-if="drafts"
+              v-if="allowDrafts && drafts"
               class="review-link"
               :aria-label="
                 reviews[app.id]
@@ -322,17 +323,13 @@ function titleText(title: string) {
             />
           </li>
         </ul>
-        <aside class="review-tools" aria-label="My reviews">
+        <aside v-if="allowDrafts" class="review-tools" aria-label="My reviews">
           <div>
             <p class="collection-label">
               LOCAL DRAFTS <span>{{ totalReviews }}</span>
             </p>
             <p v-if="drafts">Stored only in this browser. Export a backup before clearing site data.</p>
             <p v-else>Keep personal notes and star ratings in this browser.</p>
-            <p v-if="offlineReady" class="offline"><Check :size="14" /> Collection ready offline</p>
-            <p v-else-if="offlineReady === false" class="offline">
-              <CloudOff :size="14" /> Offline cache unavailable
-            </p>
           </div>
           <div class="backup-actions">
             <button @click="drafts = !drafts">
@@ -347,7 +344,7 @@ function titleText(title: string) {
           <p v-if="drafts" role="status">{{ message }}</p>
         </aside>
         <ReviewDialog
-          v-if="drafts"
+          v-if="allowDrafts && drafts"
           ref="editor"
           :reviews="reviews"
           :published="owner ? published : {}"
@@ -357,7 +354,12 @@ function titleText(title: string) {
       </section>
     </main>
     <footer class="site-footer">
-      <span>Made out of curiosity.</span><span>Always a work in progress <span class="dot">↗</span></span>
+      <span>Made out of curiosity.</span>
+      <span v-if="offlineReady" class="offline"><Check :size="14" /> Collection ready offline</span>
+      <span v-else-if="offlineReady === false" class="offline"
+        ><CloudOff :size="14" /> Offline cache unavailable</span
+      >
+      <span>Always a work in progress <span class="dot">↗</span></span>
     </footer>
   </div>
 </template>
