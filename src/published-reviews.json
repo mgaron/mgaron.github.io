@@ -1,7 +1,7 @@
 {
   "discus": {
     "rating": 3,
-    "model": "GPT-4",
+    "model": "GPT-5.6",
     "wentWell": "Felt the thrill of agentic coding. Cousin Marlon asked me if I could model a disc throwing technique.",
     "wentWrong": "Busy UX, lack of focused product goals."
   }
