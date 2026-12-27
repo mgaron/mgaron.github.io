@@ -1,1 +1,8 @@
-{}
+{
+  "discus": {
+    "rating": 2,
+    "model": "GPT-4",
+    "wentWell": "Felt the first thrill of agentic coding.",
+    "wentWrong": "Busy UX, lack of focused product goals."
+  }
+}
