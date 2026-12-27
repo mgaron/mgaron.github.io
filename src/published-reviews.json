@@ -4,5 +4,11 @@
     "model": "GPT-5.6",
     "wentWell": "Felt the thrill of agentic coding. Cousin Marlon asked me if I could model a disc throwing technique.",
     "wentWrong": "Busy UX, lack of focused product goals."
+  },
+  "fall25": {
+    "rating": 3,
+    "model": "Claude Sonnet 3.5",
+    "wentWell": "Big hearted effort. Fun exploration of image processing capabilities in earlyish models.",
+    "wentWrong": "UX not great."
   }
 }
