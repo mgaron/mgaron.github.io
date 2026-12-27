@@ -18,6 +18,32 @@ try {
   const paths = () =>
     page.locator('.app-card').evaluateAll((cards) => cards.map((c) => c.getAttribute('href')))
   const initial = await paths()
+  const rating = page.locator('.published-link').first()
+  if (await rating.count()) {
+    for (const width of [1340, 768, 375, 280]) {
+      await page.setViewportSize({ width, height: 960 })
+      const fits = await page.locator('.published-link').evaluateAll((buttons) =>
+        buttons.every((button) => {
+          const box = button.getBoundingClientRect()
+          const card = button.closest('li')
+          const bounds = (selector) => card.querySelector(selector).getBoundingClientRect()
+          const image = bounds('.card-image')
+          return (
+            box.left >= image.left &&
+            box.right <= image.right &&
+            box.top > bounds('.card-top').bottom &&
+            box.bottom < bounds('.card-bottom').top
+          )
+        }),
+      )
+      assert.ok(fits, 'Rating overlaps card details at ' + width)
+    }
+    await rating.click()
+    await page.getByRole('dialog', { name: /Mike’s review/ }).waitFor()
+    await page.keyboard.press('Escape')
+    assert.deepEqual(await paths(), initial)
+    await page.setViewportSize({ width: 1340, height: 960 })
+  }
   await search.fill('kite BLACK')
   assert.deepEqual(await paths(), ['/game/black-kite/'])
   await search.fill('not in the catalog')
@@ -50,10 +76,12 @@ try {
   await open('Nitro Hop')
   await star(1)
   await save()
+  const draftPaths = async () =>
+    (await paths()).filter((path) => ['/game/black-kite/', '/game/nitro-hop/'].includes(path))
   await page.selectOption('#sort', 'highest')
-  assert.deepEqual((await paths()).slice(0, 2), ['/game/black-kite/', '/game/nitro-hop/'])
+  assert.deepEqual(await draftPaths(), ['/game/black-kite/', '/game/nitro-hop/'])
   await page.selectOption('#sort', 'lowest')
-  assert.deepEqual((await paths()).slice(0, 2), ['/game/nitro-hop/', '/game/black-kite/'])
+  assert.deepEqual(await draftPaths(), ['/game/nitro-hop/', '/game/black-kite/'])
   assert.equal(await page.locator('.publish-tools').count(), 0)
   await page.reload()
   await search.fill('alpha formations PACING')

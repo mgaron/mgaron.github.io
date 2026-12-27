@@ -8,15 +8,16 @@ const panel = ref<HTMLDialogElement>()
 </script>
 <template>
   <button
-    class="review-link published-link"
+    class="published-link"
+    aria-haspopup="dialog"
     @click="panel?.showModal()"
     :aria-label="`Read Mike’s review of ${title}, ${review.rating} of 5 stars`"
   >
-    <span class="mini-stars">
+    Mike’s rating
+    <span class="mini-stars" aria-hidden="true">
       <Star v-for="n in 5" :key="n" :size="16" :class="{ filled: n <= review.rating }" />
     </span>
-    <span class="model-name">{{ review.model }}</span>
-    Mike’s review <ChevronRight :size="15" />
+    <ChevronRight :size="15" aria-hidden="true" />
   </button>
   <dialog class="review-dialog" ref="panel" :aria-label="'Mike’s review of ' + title">
     <div class="review-body">

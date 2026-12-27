@@ -165,7 +165,24 @@ body:has(dialog[open]) { overflow: hidden; }
 .review-detail { margin:20px 0; }
 .review-detail dt { color:var(--muted); font-size:12px; font-weight:600; margin:16px 0 4px; }
 .review-detail dd { white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
-.published-link { font-weight:600; color:var(--control); }
+.card-preview { position: relative; }
+.published-link {
+  position: absolute; left: 20px; bottom: 66px;
+  display: flex; align-items: center; gap: 9px;
+  min-height: 42px; padding: 0 9px 0 13px; border-radius: 999px;
+  border: 1px solid #ffffff40; background: rgb(14 21 19 / 82%); color: #fff;
+  box-shadow: 0 2px 8px #0003; backdrop-filter: blur(10px);
+  font-size: 12px; font-weight: 600;
+}
+.published-link .mini-stars { color: #d6d9d4; }
+.published-link .filled { color: #ffcf65; }
+.published-link:hover { background: #111a16; border-color: #ffffff99; }
+.published-link:focus-visible { outline-color: white; }
+@media (max-width: 360px) {
+  .app-card { min-height: 290px; }
+  .card-top h2 { font-size: 20px; }
+  .published-link { gap: 6px; padding: 0 7px 0 10px; }
+}
 .publish-tools { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:0 6px; color:var(--muted); font-size:13px; border-top:1px solid var(--rule); }
 .publish-tools button { display:flex; align-items:center; gap:6px; min-height:42px; }
 .backup-actions { flex-wrap:wrap; }

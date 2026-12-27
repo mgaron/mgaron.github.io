@@ -263,31 +263,33 @@ function titleText(title: string) {
         </p>
         <ul v-else class="card-grid">
           <li v-for="app in apps" :key="app.id">
-            <a
-              class="app-card"
-              :href="owner ? 'https://mgaron.github.io' + app.path : app.path"
-              :aria-label="`Open ${app.title}`"
-            >
-              <img class="card-image" :src="app.image" alt="" loading="lazy" width="1200" height="900" />
-              <div class="card-shade"></div>
-              <div class="card-top">
-                <div>
-                  <span class="card-path">/{{ app.id }}</span>
-                  <h2>{{ app.title }}</h2>
+            <div class="card-preview">
+              <a
+                class="app-card"
+                :href="owner ? 'https://mgaron.github.io' + app.path : app.path"
+                :aria-label="`Open ${app.title}`"
+              >
+                <img class="card-image" :src="app.image" alt="" loading="lazy" width="1200" height="900" />
+                <div class="card-shade"></div>
+                <div class="card-top">
+                  <div>
+                    <span class="card-path">/{{ app.id }}</span>
+                    <h2>{{ app.title }}</h2>
+                  </div>
+                  <span class="open-icon" aria-hidden="true">↗</span>
                 </div>
-                <span class="open-icon" aria-hidden="true">↗</span>
-              </div>
-              <div class="card-bottom">
-                <span class="build-date"
-                  ><span class="meta-label">BUILT</span
-                  ><time :datetime="app.date || undefined">{{ formatDate(app.date) }}</time></span
-                >
-                <span class="build-hash" title="Source build or latest publish commit for this application"
-                  ><span class="meta-label">BUILD</span><code>{{ app.hash || 'unpublished' }}</code></span
-                >
-              </div>
-            </a>
-            <PublishedReview v-if="published[app.id]" :title="app.title" :review="published[app.id]" />
+                <div class="card-bottom">
+                  <span class="build-date"
+                    ><span class="meta-label">BUILT</span
+                    ><time :datetime="app.date || undefined">{{ formatDate(app.date) }}</time></span
+                  >
+                  <span class="build-hash" title="Source build or latest publish commit for this application"
+                    ><span class="meta-label">BUILD</span><code>{{ app.hash || 'unpublished' }}</code></span
+                  >
+                </div>
+              </a>
+              <PublishedReview v-if="published[app.id]" :title="app.title" :review="published[app.id]" />
+            </div>
             <button
               v-if="drafts"
               class="review-link"
