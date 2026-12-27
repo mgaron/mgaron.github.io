@@ -19,7 +19,7 @@
   },
   "toxic-teammate": {
     "rating": 4,
-    "model": "GPT-6",
+    "model": "GPT-6.1",
     "wentWell": "Core idea of physically tethered teammates.",
     "wentWrong": "Visual styling is too light and airy for the gameplay."
   }
