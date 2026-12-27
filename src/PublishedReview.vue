@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Star, X, ChevronRight, Globe } from '@lucide/vue'
+import { Star, X, Globe } from '@lucide/vue'
 import type { Review } from './reviews'
 
 defineProps<{ title: string; review: Review }>()
@@ -13,11 +13,9 @@ const panel = ref<HTMLDialogElement>()
     @click="panel?.showModal()"
     :aria-label="`Read Mike’s review of ${title}, ${review.rating} of 5 stars`"
   >
-    Mike’s rating
     <span class="mini-stars" aria-hidden="true">
-      <Star v-for="n in 5" :key="n" :size="16" :class="{ filled: n <= review.rating }" />
+      <Star v-for="n in 5" :key="n" :size="18" :class="{ filled: n <= review.rating }" />
     </span>
-    <ChevronRight :size="15" aria-hidden="true" />
   </button>
   <dialog class="review-dialog" ref="panel" :aria-label="'Mike’s review of ' + title">
     <div class="review-body">

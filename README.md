@@ -26,7 +26,7 @@ Open `/fall26/` in the development or preview server. This Vue app is a second V
 
 ## Search and ratings
 
-Search matches words across titles, paths, model names and review notes. Choose **Highest rated** or **Lowest rated** to rank the collection. Unrated cards come last. Visitors can open **Mike’s rating** on a game preview to see the public details.
+Search matches words across titles, paths, model names and review notes. Choose **Highest rated** or **Lowest rated** to rank the collection. Unrated cards come last. Visitors can select the stars beneath a game title to read Mike’s review.
 
 Open **My local drafts** below the cards to write personal reviews in this browser. When viewing drafts, personal ratings take precedence over public ones for sorting and search. **Export** saves a JSON backup. **Import** merges by collection ID and asks before replacing existing entries.
 

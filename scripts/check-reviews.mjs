@@ -24,14 +24,19 @@ try {
       await page.setViewportSize({ width, height: 960 })
       const fits = await page.locator('.published-link').evaluateAll((buttons) =>
         buttons.every((button) => {
-          const box = button.getBoundingClientRect()
+          const box = button.querySelector('.mini-stars').getBoundingClientRect()
           const card = button.closest('li')
           const bounds = (selector) => card.querySelector(selector).getBoundingClientRect()
           const image = bounds('.card-image')
+          const title = bounds('.card-top h2')
           return (
+            image.right <= window.innerWidth &&
             box.left >= image.left &&
             box.right <= image.right &&
-            box.top > bounds('.card-top').bottom &&
+            Math.abs(box.left - title.left) < 1 &&
+            box.top > title.bottom &&
+            box.top - title.bottom <= 14 &&
+            button.textContent.trim() === '' &&
             box.bottom < bounds('.card-bottom').top
           )
         }),
