@@ -24,6 +24,14 @@ Open `/fall26/` in the development or preview server. This Vue app is a second V
 - The importer removes GPS tags from 2026 downloads with ExifTool before copying them into the repository. The build also strips GPS tags from the deployed 2025 downloads and coordinates from the deployed 2025 manifest. The 2025 source archive still contains location data. Use `npm run preview` after building to check the public files. The bundled ExifTool requires Perl on macOS or Linux.
 - With the preview server running, `npm run test:fall` checks responsive layouts, year comparisons, filtering and original downloads in Chrome.
 
+## Search and personal reviews
+
+Use the search field to match words across titles, paths, model names and your notes. Choose **Rate & review** below a card to save 1–5 stars, the model used and notes about what went well or wrong. Use **Highest rated** or **Lowest rated** to rank the collection. Unrated cards come last.
+
+Reviews stay in this browser's local storage and are shared across tabs for the same site. They are neither uploaded nor included in the published catalog. Use **Export** in **My reviews** to keep a JSON backup before clearing browser data. **Import** merges reviews by collection ID and asks before replacing existing entries.
+
+After the first visit to the production site, look for **Collection ready offline** below the cards. The service worker caches the index and previews so you can reopen the list and edit reviews offline. Games may still need a connection. To test this locally, run `npm run build`, start `npm run preview`, then run `npm run test:reviews` in another terminal.
+
 ## Catalog and previews
 
 `npm run dev` and `npm run build` discover top-level application folders containing `index.html`, extract their HTML titles, and generate `src/catalog.json`. Add another built application folder to include it automatically.

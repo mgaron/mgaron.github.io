@@ -9,10 +9,11 @@
   "scripts": {
     "dev": "node scripts/catalog.mjs && vite --host 127.0.0.1",
     "dev:host": "node scripts/catalog.mjs && vite --host 0.0.0.0",
-    "build": "node scripts/catalog.mjs && vue-tsc --noEmit && vite build && node scripts/copy-apps.mjs",
+    "build": "node scripts/catalog.mjs && vue-tsc --noEmit && vite build && node scripts/copy-apps.mjs && node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "screenshots": "node scripts/screenshots.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "test:reviews": "node scripts/check-reviews.mjs",
     "test:browser": "node scripts/check-browser.mjs",
     "test:fall": "node scripts/check-fall.mjs",
     "fall:photos": "node scripts/fall-photos.mjs",
