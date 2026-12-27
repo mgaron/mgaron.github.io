@@ -34,5 +34,11 @@
     "model": "GPT-6.2",
     "wentWell": "There's a nugget of economy+fight in this game that I had fun tinkering with.",
     "wentWrong": "Without using autopilot, the UX is too slow and mouse-dependent to be effective."
+  },
+  "base-race": {
+    "rating": 5,
+    "model": "GPT-6.2",
+    "wentWell": "Inspired from popular media, this is a CTF game that takes place on a realistic simulation of the moon. There are tiny dopamine hits when calling for base support, disabling the enemy rover, and scoring.",
+    "wentWrong": "I struggled to choose between a lunar rover simulation and a game. I ended up kinda making both, pushing the simulation bits into the Explore mode."
   }
 }
