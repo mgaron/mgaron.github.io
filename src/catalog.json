@@ -64,6 +64,14 @@
     "date": "2026-12-26T18:49:23-05:00"
   },
   {
+    "id": "claywild",
+    "title": "Claywild — A claymation hunting game",
+    "path": "/game/claywild/",
+    "image": "/previews/claywild.jpg",
+    "hash": "fc7b9b8",
+    "date": "2026-12-28T17:45:00-05:00"
+  },
+  {
     "id": "diggity",
     "title": "Diggity — Countertop Racing",
     "path": "/game/diggity/",
