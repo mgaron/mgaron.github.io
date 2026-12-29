@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { Download, Upload, Search, Star, Pencil, X, Check, CloudOff } from '@lucide/vue'
+import { Download, Upload, Search, Star, Pencil, X, Check, CloudOff, TriangleAlert } from '@lucide/vue'
 import ReviewDialog from './ReviewDialog.vue'
 import PublishedReview from './PublishedReview.vue'
 import PublishReview from './PublishReview.vue'
@@ -28,7 +28,25 @@ const error = ref('')
 const message = ref('')
 const backup = ref<HTMLInputElement>()
 const offlineReady = ref<boolean | null>(null)
-const catalogItems = catalog.map((app) => ({ ...app, title: titleText(app.title) }))
+const catalogItems = catalog.map((app) => ({
+  ...app,
+  title: titleText(app.title),
+  url: owner ? 'https://mgaron.github.io' + app.path : app.path,
+  mature: app.id === 'claywild',
+}))
+const maturityDialog = ref<HTMLDialogElement>()
+const pendingGame = ref('')
+
+function requestConfirmation(url: string) {
+  pendingGame.value = url
+  maturityDialog.value?.showModal()
+}
+
+function enterGame() {
+  maturityDialog.value?.close()
+  window.location.assign(pendingGame.value)
+}
+
 const visibleReviews = computed(() =>
   drafts.value ? { ...published.value, ...reviews.value } : published.value,
 )
@@ -265,10 +283,14 @@ function titleText(title: string) {
         <ul v-else class="card-grid">
           <li v-for="app in apps" :key="app.id">
             <div class="card-preview">
-              <a
+              <component
+                :is="app.mature ? 'button' : 'a'"
                 class="app-card"
-                :href="owner ? 'https://mgaron.github.io' + app.path : app.path"
-                :aria-label="`Open ${app.title}`"
+                :href="app.mature ? undefined : app.url"
+                :data-path="app.mature ? app.path : undefined"
+                :aria-haspopup="app.mature ? 'dialog' : undefined"
+                :aria-label="app.mature ? `${app.title}. Mature audience only.` : `Open ${app.title}`"
+                @click="app.mature && requestConfirmation(app.url)"
               >
                 <img class="card-image" :src="app.image" alt="" loading="lazy" width="1200" height="900" />
                 <div class="card-shade"></div>
@@ -279,6 +301,9 @@ function titleText(title: string) {
                   </div>
                   <span class="open-icon" aria-hidden="true">↗</span>
                 </div>
+                <span v-if="app.mature" class="maturity-warning">
+                  <TriangleAlert :size="18" aria-hidden="true" /> MATURE AUDIENCE ONLY.
+                </span>
                 <div class="card-bottom">
                   <span class="build-date"
                     ><span class="meta-label">BUILT</span
@@ -288,7 +313,7 @@ function titleText(title: string) {
                     ><span class="meta-label">BUILD</span><code>{{ app.hash || 'unpublished' }}</code></span
                   >
                 </div>
-              </a>
+              </component>
               <PublishedReview v-if="published[app.id]" :title="app.title" :review="published[app.id]" />
             </div>
             <button
@@ -323,6 +348,28 @@ function titleText(title: string) {
             />
           </li>
         </ul>
+        <dialog
+          ref="maturityDialog"
+          class="review-dialog"
+          aria-labelledby="maturity-title"
+          aria-describedby="maturity-description"
+          @click.self="maturityDialog?.close()"
+        >
+          <form method="dialog">
+            <div class="dialog-header">
+              <span class="collection-label">CLAYWILD</span>
+              <TriangleAlert :size="22" aria-hidden="true" />
+            </div>
+            <h2 id="maturity-title">Mature audience only</h2>
+            <p id="maturity-description">
+              Claywild contains graphic violence, blood and gore. Please confirm you’re mature before playing.
+            </p>
+            <div class="dialog-actions">
+              <button class="plain" autofocus>Cancel</button>
+              <button type="button" class="primary" @click="enterGame">I’m mature, continue</button>
+            </div>
+          </form>
+        </dialog>
         <aside v-if="allowDrafts" class="review-tools" aria-label="My reviews">
           <div>
             <p class="collection-label">

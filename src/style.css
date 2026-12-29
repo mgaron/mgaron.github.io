@@ -57,6 +57,14 @@ h1 > span { color: var(--secondary); }
 select { background: transparent; border: 1px solid var(--control-border); border-radius: 7px; padding: 8px 26px 8px 11px; color: var(--control); cursor: pointer; }
 .card-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin: 0; padding: 0; list-style: none; }
 .app-card { display: block; }
+button.app-card { width: 100%; text-align: left; }
+.maturity-warning {
+  position: absolute; inset-inline: 0; bottom: max(64px, 23%);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 12px 6px; color: #291709; background: #ffce70;
+  font-size: clamp(12px, 3.4vw, 14px); font-weight: 800; letter-spacing: .055em;
+}
+button.app-card:hover .maturity-warning { background: #ffdc97; }
 .card-preview:has(.app-card:focus-visible) { outline: 3px solid var(--focus); outline-offset: 5px; }
 .app-card:focus-visible { outline: none; }
 .card-preview { position: relative; width: 100%; isolation: isolate; overflow: hidden; border-radius: 12px; aspect-ratio: 1.08; color: #fff; background: #333b32; box-shadow: 0 2px 4px var(--card-shadow); }
