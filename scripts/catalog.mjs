@@ -2,6 +2,11 @@ import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
+// Keep collection titles independent of replacement game builds.
+const listingTitles = new Map([
+  ['claywild', 'Claywild – hunting game SUPER NOT FOR KIDS'],
+])
+
 export async function getCatalog(root = process.cwd()) {
   const entries = await readdir(root, { withFileTypes: true })
   const folders = entries
@@ -26,8 +31,9 @@ export async function getCatalog(root = process.cwd()) {
       if (error.code !== 'ENOENT') throw error
     }
     if (folder !== id && metadata?.listed !== true) continue
-    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()
-    if (!title) throw new Error(`Missing HTML title: ${folder}`)
+    const pageTitle = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()
+    if (!pageTitle) throw new Error(`Missing HTML title: ${folder}`)
+    const title = listingTitles.get(id) ?? pageTitle
     let hash = metadata?.hash
     let date = metadata?.date
     if (typeof hash !== 'string' || typeof date !== 'string') {
@@ -36,7 +42,7 @@ export async function getCatalog(root = process.cwd()) {
       hash = publishedHash
       date = publishedDate
     }
-    apps.push({ id, title, path: `/${folder}/`, image: `/previews/${id}.jpg`, hash: hash || null, date: date || null })
+    apps.push({ id, title, ...(title !== pageTitle && { pageTitle }), path: `/${folder}/`, image: `/previews/${id}.jpg`, hash: hash || null, date: date || null })
   }
   const toxic = apps.findIndex(app => app.id === 'toxic-teammate')
   if (toxic !== -1) {

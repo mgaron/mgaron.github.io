@@ -41,7 +41,7 @@ try {
   for (const app of catalog) {
     const response = await page.goto(new URL(app.path, base).href, { waitUntil: 'networkidle' })
     assert.equal(response.status(), 200)
-    assert.equal((await response.text()).match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim(), app.title)
+    assert.equal((await response.text()).match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim(), app.pageTitle ?? app.title)
   }
   assert.deepEqual(errors, [])
   console.log('Verified mobile/tablet/desktop layout, previews, every sort mode, and all production application routes.')
